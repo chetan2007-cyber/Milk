@@ -19,7 +19,9 @@ MethodLiteral = Literal[
 ]
 
 
-# Processing Plants
+# --- Processing Plants ----------------------------------------------------------------
+
+
 class ProcessingPlantBase(InputModel):
     plant_code: str = Field(min_length=2, max_length=40, pattern=r"^[A-Za-z0-9][A-Za-z0-9_\-]*$")
     name: str = Field(min_length=2, max_length=200)
@@ -60,7 +62,9 @@ class ProcessingPlantOut(OutputModel):
     updated_at: datetime
 
 
-# Village Societies
+# --- Village Societies ----------------------------------------------------------------
+
+
 class VillageSocietyBase(InputModel):
     society_code: str = Field(min_length=2, max_length=40, pattern=r"^[A-Za-z0-9][A-Za-z0-9_\-]*$")
     name: str = Field(min_length=2, max_length=200)
@@ -107,7 +111,9 @@ class VillageSocietyOut(OutputModel):
     updated_at: datetime
 
 
-# Centres
+# --- Centres --------------------------------------------------------------------------
+
+
 class CentreBase(InputModel):
     centre_code: str = Field(min_length=2, max_length=40, pattern=r"^[A-Za-z0-9][A-Za-z0-9_\-]*$")
     name: str = Field(min_length=2, max_length=200)
@@ -169,7 +175,9 @@ class CentreOut(OutputModel):
     operators: list[OperatorRef] = []
 
 
-# Users
+# --- Users ----------------------------------------------------------------------------
+
+
 class UserCreate(InputModel):
     name: str = Field(min_length=2, max_length=200)
     email: EmailStr
@@ -223,7 +231,9 @@ class ResetLinkOut(OutputModel):
     message: str
 
 
-# Collections
+# --- Collections ----------------------------------------------------------------------
+
+
 class CollectionCreate(InputModel):
     centre_id: int | None = Field(default=None, description="Required for admins/managers; restricted for operators")
     collection_date: date
@@ -312,7 +322,9 @@ class CollectionImportRequest(InputModel):
     skip_duplicates: bool = True
 
 
-# Capacity
+# --- Capacity -------------------------------------------------------------------------
+
+
 class SnapshotCreate(InputModel):
     centre_id: int | None = None
     occupied_capacity_l: float = Field(ge=0, le=10_000_000)
@@ -336,7 +348,9 @@ class SnapshotOut(OutputModel):
     created_at: datetime
 
 
-# Seasonal & Environmental Intelligence
+# --- Seasonal & Environmental Intelligence --------------------------------------------
+
+
 class WeatherObservationCreate(InputModel):
     centre_id: int | None = None
     obs_date: date
@@ -441,7 +455,9 @@ class EnvironmentalObservationOut(OutputModel):
     created_at: datetime
 
 
-# Tankers, Processing, Inventory & Commitments
+# --- Tankers, Processing, Inventory & Commitments -------------------------------------
+
+
 class TankerCreate(InputModel):
     tanker_code: str = Field(min_length=2, max_length=40, pattern=r"^[A-Za-z0-9][A-Za-z0-9_\-]*$")
     registration_no: str | None = Field(default=None, max_length=40)
@@ -548,7 +564,9 @@ class SupplyCommitmentOut(OutputModel):
     created_at: datetime
 
 
-# Alerts
+# --- Alerts ---------------------------------------------------------------------------
+
+
 class AlertUpdate(InputModel):
     status: Literal["ACKNOWLEDGED", "RESOLVED"]
     note: str | None = Field(default=None, max_length=1000)
@@ -590,7 +608,9 @@ class AlertOut(OutputModel):
     resolution_note: str | None
 
 
-# Forecasts
+# --- Forecasts ------------------------------------------------------------------------
+
+
 class ForecastGenerateRequest(InputModel):
     centre_ids: list[int] | None = None
     start_date: date | None = None
@@ -686,7 +706,9 @@ class EvaluationOut(OutputModel):
     created_at: datetime
 
 
-# Settings
+# --- Settings -------------------------------------------------------------------------
+
+
 class SettingsUpdate(InputModel):
     organization_name: str = Field(min_length=2, max_length=200)
     contact_email: EmailStr | None = None

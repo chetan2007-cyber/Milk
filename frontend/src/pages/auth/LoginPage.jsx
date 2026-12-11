@@ -4,11 +4,13 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AlertCircle, Eye, EyeOff, Lock } from 'lucide-react'
 import { Button, FormField, Input } from '../../components/ui'
 import { getRoleHomePath, useAuth } from '../../context/AuthContext'
+import { useLanguage } from '../../context/LanguageContext'
 import { AuthLayout } from '../../layouts/AuthLayout'
 import { applyServerFieldErrors, extractApiError } from '../../utils/errors'
 
 export function LoginPage() {
   const { login, sessionExpiredNotice, clearSessionNotice } = useAuth()
+  const { lang, setLang, t } = useLanguage()
   const navigate = useNavigate()
   const location = useLocation()
   const [showPassword, setShowPassword] = useState(false)
@@ -63,11 +65,27 @@ export function LoginPage() {
 
   return (
     <AuthLayout>
-      <div className="mb-6">
-        <h1 className="text-xl font-bold tracking-tight text-slate-900">Sign in to MILKCAST</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Enter your cooperative credentials to access your workspace.
-        </p>
+      <div className="mb-6 flex items-start justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-bold tracking-tight text-slate-900">{t('login.title')}</h1>
+          <p className="mt-1 text-sm text-slate-500">{t('login.subtitle')}</p>
+        </div>
+        <div className="inline-flex shrink-0 rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-medium">
+          <button
+            type="button"
+            onClick={() => setLang('en')}
+            className={`rounded-md px-2 py-1 cursor-pointer ${lang === 'en' ? 'bg-[#14283D] text-white' : 'text-slate-600 hover:text-slate-900'}`}
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            onClick={() => setLang('kn')}
+            className={`rounded-md px-2 py-1 cursor-pointer ${lang === 'kn' ? 'bg-[#14283D] text-white' : 'text-slate-600 hover:text-slate-900'}`}
+          >
+            ಕನ್ನಡ
+          </button>
+        </div>
       </div>
 
       {expired && !formError && (
@@ -92,7 +110,7 @@ export function LoginPage() {
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
         <FormField
-          label="Email address"
+          label={t('login.email')}
           htmlFor="login-email"
           required
           error={errors.email?.message}
@@ -114,7 +132,7 @@ export function LoginPage() {
         </FormField>
 
         <FormField
-          label="Password"
+          label={t('login.password')}
           htmlFor="login-password"
           required
           error={errors.password?.message}
@@ -149,18 +167,18 @@ export function LoginPage() {
               className="h-4 w-4 rounded border-slate-300 text-[#159B91] focus:ring-[#159B91]"
               {...register('remember')}
             />
-            <span>Keep me signed in</span>
+            <span>{t('login.remember')}</span>
           </label>
           <Link
             to="/forgot-password"
             className="font-medium text-[#159B91] hover:text-[#118178]"
           >
-            Forgot password?
+            {t('login.forgot')}
           </Link>
         </div>
 
         <Button type="submit" size="lg" loading={isSubmitting} className="w-full">
-          Sign In
+          {t('login.submit')}
         </Button>
       </form>
     </AuthLayout>

@@ -32,6 +32,7 @@ import {
   SeverityBadge,
 } from '../../components/ui'
 import { useAuth } from '../../context/AuthContext'
+import { useLanguage } from '../../context/LanguageContext'
 import { useSettings } from '../../context/SettingsContext'
 import { dashboardService } from '../../services/dashboardService'
 import { extractApiError } from '../../utils/errors'
@@ -40,6 +41,7 @@ import { AdminDashboardCharts } from './AdminDashboardCharts'
 
 export function AdminDashboard() {
   const { user } = useAuth()
+  const { t } = useLanguage()
   const { fmtDate, fmtDateTime, fmtLitres } = useSettings()
   const isAdmin = user?.role === 'ADMIN'
   const basePath = isAdmin ? '/admin' : '/manager'
@@ -94,7 +96,7 @@ export function AdminDashboard() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Cooperative Operations Dashboard"
+        title={t('dash.title')}
         subtitle={
           overview?.today
             ? `Operating date: ${fmtDate(overview.today)} · Updated ${fmtDateTime(overview.generated_at)}`
@@ -104,20 +106,20 @@ export function AdminDashboard() {
           <>
             <Button variant="outline" size="sm" onClick={loadData}>
               <RefreshCw className="h-3.5 w-3.5" />
-              Refresh
+              {t('common.refresh')}
             </Button>
             {isAdmin ? (
               <Link to="/admin/collections/new">
                 <Button size="sm">
                   <PlusCircle className="h-3.5 w-3.5" />
-                  Record Collection
+                  {t('dash.recordCollection')}
                 </Button>
               </Link>
             ) : (
               <Link to={`${basePath}/surplus-shortfall`}>
                 <Button size="sm">
                   <Scale className="h-3.5 w-3.5" />
-                  Surplus & Shortfall
+                  {t('nav.surplusShortfall')}
                 </Button>
               </Link>
             )}
@@ -128,28 +130,28 @@ export function AdminDashboard() {
       {/* Primary KPI Strip */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
         <KpiCard
-          label="Today's Arrivals"
+          label={t('dash.todayArrivals')}
           value={fmtLitres(kpis.today_collection_l)}
           subtitle={`AM ${fmtLitres(kpis.today_morning_l)} · PM ${fmtLitres(kpis.today_evening_l)} (${kpis.today_records ?? 0}/${kpis.expected_records_today ?? 0} shifts)`}
           icon={Droplets}
           tone="teal"
         />
         <KpiCard
-          label="Tomorrow's Forecast"
+          label={t('dash.tomorrowForecast')}
           value={fmtLitres(kpis.tomorrow_predicted_l)}
           subtitle={`Across ${kpis.tomorrow_forecast_centres ?? 0} of ${kpis.active_centres ?? 0} active centres`}
           icon={TrendingUp}
           tone="default"
         />
         <KpiCard
-          label="Available Chilling"
+          label={t('dash.availableChilling')}
           value={fmtLitres(kpis.total_available_capacity_l)}
           subtitle={`Installed ${fmtLitres(kpis.total_installed_capacity_l)} · ${kpis.centres_missing_capacity ?? 0} missing`}
           icon={ThermometerSnowflake}
           tone={kpis.centres_missing_capacity > 0 ? 'amber' : 'green'}
         />
         <KpiCard
-          label="At-Risk Centres & Alerts"
+          label={t('dash.atRiskAlerts')}
           value={`${kpis.at_risk_centres ?? 0} / ${overview?.open_alerts ?? 0}`}
           subtitle={`${kpis.at_risk_centres ?? 0} at-risk centres · ${overview?.open_alerts ?? 0} open alerts`}
           icon={AlertTriangle}

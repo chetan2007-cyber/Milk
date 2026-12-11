@@ -57,7 +57,9 @@ def password_policy_errors(password: str) -> list[str]:
     return errors
 
 
-# Opaque tokens
+# --- Opaque tokens -----------------------------------------------------------------
+
+
 def new_opaque_token() -> str:
     return secrets.token_urlsafe(48)
 
@@ -70,7 +72,9 @@ def new_session_id() -> str:
     return str(uuid.uuid4())
 
 
-# JWT access tokens
+# --- JWT access tokens ----------------------------------------------------------------
+
+
 def create_access_token(*, user_id: int, org_id: int, role: str, session_id: str, token_version: int) -> tuple[str, int]:
     now = datetime.now(timezone.utc)
     expires_in = _settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES * 60

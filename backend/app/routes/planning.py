@@ -49,7 +49,9 @@ from app.utils.common import local_today
 router = APIRouter(tags=["Operations Planning"])
 
 
-# Surplus & Shortfall Planning
+# --- Surplus & Shortfall Planning -----------------------------------------------------
+
+
 @router.get("/planning/surplus")
 def get_surplus_overview(
     db: Annotated[Session, Depends(get_db)],
@@ -116,7 +118,9 @@ def create_commitment(
     return SupplyCommitmentOut.model_validate(row)
 
 
-# Tanker & Transportation Planning
+# --- Tanker & Transportation Planning -------------------------------------------------
+
+
 @router.get("/transport/tankers", response_model=list[TankerOut])
 def list_tankers(
     db: Annotated[Session, Depends(get_db)],
@@ -289,7 +293,9 @@ def update_tanker_assignment_status(
     )
 
 
-# Processing Plants & Product Inventory
+# --- Processing Plants & Product Inventory --------------------------------------------
+
+
 @router.get("/processing/plants", response_model=list[ProcessingPlantOut])
 def list_processing_plants(
     db: Annotated[Session, Depends(get_db)],

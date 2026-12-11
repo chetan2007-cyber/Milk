@@ -15,19 +15,19 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-    # Core
+    # --- Core -----------------------------------------------------------------
     ENVIRONMENT: Literal["development", "test", "production"] = "development"
     APP_NAME: str = "MILKCAST"
     API_PREFIX: str = "/api/v1"
     LOG_LEVEL: str = "INFO"
 
-    # Database
+    # --- Database ----------------------------------------------------------------
     DATABASE_URL: str = "postgresql+psycopg://milkcast:change-me@localhost:5433/milkcast"
     TEST_DATABASE_URL: str | None = None
     DB_POOL_SIZE: int = 5
     DB_MAX_OVERFLOW: int = 10
 
-    # JWT / sessions
+    # --- JWT / sessions -------------------------------------------------------------
     JWT_SECRET_KEY: str = ""
     JWT_ALGORITHM: str = "HS256"
     JWT_ISSUER: str = "milkcast"
@@ -35,25 +35,25 @@ class Settings(BaseSettings):
     JWT_REFRESH_TOKEN_EXPIRE_DAYS: int = 7
     PASSWORD_RESET_TOKEN_EXPIRE_MINUTES: int = 30
 
-    # Cookies
+    # --- Cookies ------------------------------------------------------------------
     REFRESH_COOKIE_NAME: str = "mc_refresh"
     CSRF_COOKIE_NAME: str = "mc_csrf"
     COOKIE_SECURE: bool | None = None  # defaults to True in production
     COOKIE_SAMESITE: Literal["strict", "lax", "none"] = "strict"
     COOKIE_DOMAIN: str | None = None
 
-    # URLs / CORS
+    # --- URLs / CORS ----------------------------------------------------------------
     FRONTEND_URL: str = "http://localhost:5173"
     BACKEND_URL: str = "http://localhost:8000"
     CORS_ORIGINS: str = "http://localhost:5173"
 
-    # Security controls
+    # --- Security controls -------------------------------------------------------------
     LOGIN_RATE_LIMIT_PER_MINUTE: int = 10
     SENSITIVE_RATE_LIMIT_PER_MINUTE: int = 5
     MAX_FAILED_LOGINS: int = 5
     ACCOUNT_LOCK_MINUTES: int = 15
 
-    # Email (optional)
+    # --- Email (optional) -----------------------------------------------------------
     SMTP_HOST: str | None = None
     SMTP_PORT: int = 587
     SMTP_USERNAME: str | None = None
