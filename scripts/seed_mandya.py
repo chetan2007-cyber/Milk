@@ -32,7 +32,8 @@ from app.models import (
     VillageSociety,
 )
 from app.security.crypto import hash_password
-from app.services.weather import sync_centre_weather
+from app.services.weather import sync_open_meteo_weather
+from app.utils.common import local_today
 
 MANDYA_TALUKS = [
     ("MDY-MANDYA", "Mandya Taluk Chilling Centre", "Mandya", 12.5218, 76.8951, 180000),
@@ -141,9 +142,20 @@ def seed_mandya(reset: bool = False) -> None:
         db.commit()
 
         weather_synced = 0
+        today = local_today("Asia/Kolkata")
         for c in centres:
-            res = sync_centre_weather(db, c)
-            if res.get("status") == "SYNCED":
+            res = sync_open_meteo_weather(
+                db,
+                organization_id=org.id,
+                centre=c,
+                latitude=c.latitude,
+                longitude=c.longitude,
+                today=today,
+                days_forecast=7,
+                monsoon_spike_mm=25.0,
+                user_id=admin_user.id,
+            )
+            if res.get("status") == "OK":
                 weather_synced += 1
         db.commit()
 
